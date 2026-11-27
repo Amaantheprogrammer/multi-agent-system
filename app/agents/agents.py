@@ -1,5 +1,3 @@
-import httpx
-
 from langchain.agents import create_agent
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -33,3 +31,26 @@ def build_scrape_url_agent():
         state_schema=WebAgentState,
         system_prompt=SCRAPE_SYSTEM_PROMPT
     )
+
+# Writer chain
+writer_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are an expert research writer. Write clear, structured and insightful reports."
+     ),
+    (
+        "human",
+        """
+        Write a detailed research report on the topic below.
+        Topic: {topic}
+        Research gathered: {research}
+        Structure the report as:
+        - Introduction
+        - Key Findings (minimum 3 well explained points)
+        - Conclusion
+        - Sources (list all urls found in the search)
+        
+        Be detailed, factual, and professional
+        """
+     )
+])
