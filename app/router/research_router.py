@@ -6,7 +6,7 @@ from app.pipeline.pipeline import run_research_pipeline
 from app.util.dependencies import get_http_client
 from app.schema.research_schema import ResearchRequest, ResearchResponse
 
-router = APIRouter(prefix="/api/v1/research", tags=["Research"])
+router = APIRouter(prefix="/research", tags=["Research"])
 
 @router.post("/", response_model=ResearchResponse, status_code=status.HTTP_200_OK)
 async def generate_research_report(
