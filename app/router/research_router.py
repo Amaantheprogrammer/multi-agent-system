@@ -1,6 +1,5 @@
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
 
 from app.pipeline.pipeline import run_research_pipeline
 from app.util.dependencies import get_http_client
