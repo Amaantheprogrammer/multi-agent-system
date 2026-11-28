@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 from app.pipeline.pipeline import run_research_pipeline
 from app.util.dependencies import get_http_client
-from app.schema.research_schema import ResearchRequest, ResearchResponse
+from app.model.research_schema import ResearchRequest, ResearchResponse
 
 router = APIRouter(prefix="/research", tags=["Research"])
 
