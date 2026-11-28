@@ -1,4 +1,5 @@
 import httpx
+from app.router.research_router import router
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
@@ -14,6 +15,8 @@ async def lifespan(app: FastAPI):
         yield
 
 app = FastAPI(lifespan=lifespan)
+
+app.include_router(router)
 
 @app.get("/")
 def health_check():
